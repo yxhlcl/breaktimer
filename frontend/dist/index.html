@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>休息提醒</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>休息提醒</h1>
+          <p id="brandSub">专注 45 分钟 · 休息 5 分钟</p>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge" id="phaseBadge">专注中</span>
+        <span class="badge ghost hidden" id="dndBadge">免打扰</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="ring">
+          <svg viewBox="0 0 240 240">
+            <circle class="ring-bg" cx="120" cy="120" r="100"></circle>
+            <circle class="ring-fg" id="ringFg" cx="120" cy="120" r="100"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="time" id="timeText">45:00</div>
+            <div class="sub" id="subText">距离休息</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="tip-box">
+            <span class="tip-label">健康提示</span>
+            <p id="tipText">站起来走几步，活动一下腰背和颈椎</p>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="btnPause">暂停计时</button>
+            <button class="btn" id="btnBreak">立即休息</button>
+            <button class="btn ghost" id="btnSkip" disabled>跳过休息</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <span class="stat-value" id="statPomo">0</span>
+          <span class="stat-label">今日番茄</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statWork">0 分钟</span>
+          <span class="stat-label">专注时长</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statBreak">0 分钟</span>
+          <span class="stat-label">休息时长</span>
+        </div>
+        <div class="stat">
+          <button class="link" id="btnReset">重置</button>
+          <span class="stat-label">今日统计</span>
+        </div>
+      </section>
+
+      <section class="settings">
+        <div class="settings-head">
+          <h2>设置</h2>
+          <span class="hint" id="saveHint"></span>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>专注时长（分钟）</span>
+            <input type="number" id="focusMinutes" min="1" max="240" step="1" />
+          </label>
+          <label class="field">
+            <span>休息时长（分钟）</span>
+            <input type="number" id="breakMinutes" min="1" max="120" step="1" />
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="overlayEnabled" /><i></i><span>休息时全屏遮罩</span></label>
+          <label class="toggle"><input type="checkbox" id="notifyEnabled" /><i></i><span>Windows 系统通知</span></label>
+          <label class="toggle"><input type="checkbox" id="allowSkip" /><i></i><span>允许跳过休息</span></label>
+          <label class="toggle"><input type="checkbox" id="tipsEnabled" /><i></i><span>显示健康贴士</span></label>
+          <label class="toggle"><input type="checkbox" id="autoStart" /><i></i><span>开机自动启动</span></label>
+        </div>
+
+        <div class="dnd-row">
+          <label class="toggle"><input type="checkbox" id="dndEnabled" /><i></i><span>免打扰时段</span></label>
+          <div class="time-range">
+            <input type="time" id="dndStart" />
+            <span>至</span>
+            <input type="time" id="dndEnd" />
+          </div>
+        </div>
+
+        <div class="settings-foot">
+          <button class="btn primary" id="btnSave">保存设置</button>
+          <span class="hint" id="pathHint"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>关闭窗口后会继续在托盘运行，右键托盘图标可快速操作</span>
+      <button class="link" id="btnHide">收起到托盘</button>
+    </footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

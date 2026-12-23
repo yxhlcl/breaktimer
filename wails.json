@@ -1,0 +1,11 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "timer",
+  "outputfilename": "BreakTimer",
+  "frontend:install": "",
+  "frontend:build": "",
+  "author": {
+    "name": "yxhlcl",
+    "email": "yxhlcl@163.com"
+  }
+}

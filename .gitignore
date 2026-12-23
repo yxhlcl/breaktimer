@@ -1,0 +1,25 @@
+# 构建产物
+build/bin/
+*.exe
+*.syso
+
+# Go 测试/覆盖率产物
+*.test
+*.out
+coverage.*
+
+# 前端依赖与构建缓存
+node_modules/
+frontend/node_modules/
+
+# Trae 临时文件
+.trae-html-share-packages/
+.screenshots/
+.trae/
+
+# 编辑器与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
