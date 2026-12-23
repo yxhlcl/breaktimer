@@ -1,7 +1,8 @@
 # 休息提醒（BreakTimer）
 
 给长时间使用电脑的程序员用的番茄钟式休息提醒工具，Windows 桌面程序（Go + Wails v2）。
-![alt text](image.png)
+![alt text](image1.png)
+![alt text](image2.png)
 ## 功能
 
 - 番茄钟循环：专注 N 分钟 → 强制休息 M 分钟 → 循环，时长可配置
